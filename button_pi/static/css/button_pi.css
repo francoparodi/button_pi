@@ -1,0 +1,28 @@
+.logo {
+  height: 50px;
+}
+
+main {
+  max-width: 900px;
+}
+
+.count {
+  font-size: 10rem;
+  line-height: 1;
+  margin: 0;
+}
+
+.adjust {
+  font-size: 6rem;
+  line-height: 1;
+  text-decoration: none;
+  color: inherit;
+}
+
+.channel-1 {
+  color: #e74c3c;
+}
+
+.channel-2 {
+  color: #3498db;
+}
