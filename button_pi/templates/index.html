@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Scoreboard{% endblock %}
+
+{% block content %}
+<div class="row text-center g-4">
+  {% for channel, count in counts.items() %}
+  <section class="col channel channel-{{ loop.index }}" aria-label="Button on pin {{ channel }}">
+    <form method="post" action="{{ url_for('views.increment', channel=channel) }}">
+      <button type="submit" class="btn btn-link adjust" aria-label="Add one">+</button>
+    </form>
+    <p class="count" data-channel="{{ channel }}">{{ count }}</p>
+    <form method="post" action="{{ url_for('views.decrement', channel=channel) }}">
+      <button type="submit" class="btn btn-link adjust" aria-label="Remove one">&minus;</button>
+    </form>
+    <p class="text-body-secondary">Pin {{ channel }}</p>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scoreboard.js') }}"></script>
+{% endblock %}
