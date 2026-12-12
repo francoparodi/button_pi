@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-12
+
+### Fixed
+- Socket.IO handlers are now registered before the extension is bound, so they
+  are attached to every application instance (not only the first one created).
+
 ## [1.0.0] - 2026-12-12
 
 ### Added
@@ -38,5 +44,6 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - First working version: two push buttons, live counters over WebSocket,
   manual correction of the scores and Fritzing wiring diagram.
 
+[1.0.1]: https://github.com/francoparodi/button_pi/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/francoparodi/button_pi/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/francoparodi/button_pi/releases/tag/v0.1.0

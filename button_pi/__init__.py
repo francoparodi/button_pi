@@ -6,12 +6,15 @@ import atexit
 
 from flask import Flask
 
+# `events` registers its Socket.IO handlers on import; it must be imported
+# before `socketio.init_app` so they are attached to every app instance.
+from button_pi import events, views
 from button_pi.buttons import ButtonMonitor
 from button_pi.config import Config
 from button_pi.counter import PressCounter
 from button_pi.extensions import socketio
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 
 def create_app(config: type[Config] = Config) -> Flask:
@@ -23,10 +26,6 @@ def create_app(config: type[Config] = Config) -> Flask:
 
     counter = PressCounter(app.config["BUTTON_PINS"])
     app.extensions["press_counter"] = counter
-
-    # Imported here so the Socket.IO handlers are registered once the
-    # extension is bound to the app.
-    from button_pi import events, views
 
     app.register_blueprint(views.bp)
 
