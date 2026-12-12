@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "button-pi"
-version = "1.0.0"
+version = "1.0.1"
 description = "Count push-button presses on a Raspberry Pi and stream them live to the browser."
 readme = "README.md"
 license = "MIT"
